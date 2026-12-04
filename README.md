@@ -48,6 +48,8 @@ The cask is also kept in [`Casks/dockersweep.rb`](Casks/dockersweep.rb) for revi
 
 Releases produced by the notarized release workflow are signed with Developer ID and notarized by Apple. Older releases published before that workflow may still be unsigned; prefer a release produced by the new workflow. Verify the published SHA-256 checksum before installation. Locally built development copies are not notarized and may trigger a Gatekeeper warning.
 
+Start a release by manually running the `Release` workflow with a semantic version, or by pushing a `v*.*.*` tag. Changes merged to `main` do not start a release.
+
 The release workflow requires the repository secrets `MACOS_CERTIFICATE_BASE64`, `MACOS_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, and `APPLE_TEAM_ID`. It fails closed if signing or notarization is unavailable.
 
 ## Usage and safety
