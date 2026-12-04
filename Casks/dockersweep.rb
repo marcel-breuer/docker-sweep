@@ -1,6 +1,6 @@
 cask "dockersweep" do
-  version "0.1.2"
-  sha256 "1d68ec0a78b820f33df0664033bd085c76f428dc7f4426681a621d208ebd35cb"
+  version "0.1.6"
+  sha256 "f09a535f76672ba587a030dbe282128b8616aad45bc96bef95812eb33732634a"
 
   url "https://github.com/marcel-breuer/docker-sweep/releases/download/v#{version}/DockerSweep-#{version}-arm64.zip"
   name "DockerSweep"
@@ -20,17 +20,9 @@ cask "dockersweep" do
   ]
 
   caveats <<~EOS
-    DockerSweep is open-source software and is not signed or notarized
-    through the Apple Developer Program.
-
-    If macOS says it cannot verify the developer or warns that the app
-    may contain malware, approve DockerSweep in System Settings > Privacy
-    & Security after the first launch attempt, or remove quarantine for
-    this app only:
-
-      xattr -dr com.apple.quarantine /Applications/DockerSweep.app
-
-    Only install releases from the official DockerSweep repository and
-    verify the published SHA-256 checksum.
+    Releases produced by the DockerSweep release workflow are signed with
+    Developer ID and notarized by Apple. Older releases published before
+    that workflow may not be. Verify the published SHA-256 checksum before
+    installation.
   EOS
 end
