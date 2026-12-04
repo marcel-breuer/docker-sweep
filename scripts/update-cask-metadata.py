@@ -10,7 +10,6 @@ text, version_count = re.subn(r'^  version ".*"$', f'  version "{version}"', tex
 text, sha_count = re.subn(r'^  sha256 ".*"$', f'  sha256 "{checksum}"', text, count=1, flags=re.M)
 text = re.sub(r'/DockerSweep-[^/]+-(?:arm64|universal)\.zip', '/DockerSweep-#{version}-universal.zip', text)
 text = re.sub(r'^  depends_on arch: :arm64\n', '', text, flags=re.M)
-text = re.sub(r'\n  caveats <<~EOS\n.*?^  EOS\n', '\n', text, flags=re.M | re.S)
 if version_count != 1 or sha_count != 1 or "universal.zip" not in text:
     raise SystemExit("Could not update all expected Homebrew cask fields")
 path.write_text(text)

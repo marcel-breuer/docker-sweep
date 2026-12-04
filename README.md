@@ -42,7 +42,7 @@ brew tap marcel-breuer/tap
 brew install --cask dockersweep
 ```
 
-The cask is also kept in [`Casks/dockersweep.rb`](Casks/dockersweep.rb) for review and tap maintenance.
+[`Casks/dockersweep.rb`](Casks/dockersweep.rb) is the source cask. The release workflow updates its version and checksum, then copies it to the Homebrew tap.
 
 ## Signed releases
 
