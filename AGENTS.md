@@ -11,15 +11,13 @@ The skill is maintained in `.agents/skills/ui-polish/`; see its `UPSTREAM.md` fo
 
 ## CI/CD pipeline
 
-Stand: 2026-11-15
-
 Kept workflows:
 
-- `ci.yml` (CI): runs `swift build` and `swift test` on macOS 15 for pull requests.
+- `ci.yml` (CI): on pull requests, runs `swift build`, `swift test` and `swift build --arch x86_64` on macOS 15, plus `swift build` and `swift test` on macOS 15 Intel.
 - `release.yml` (Release): packaging, GitHub release with zip and SHA-256, tag creation and optional Homebrew tap cask update.
 
 Removed workflows:
 
 - `dependabot-auto-merge.yml`: removed to cut pipeline runs. Dependabot PRs are now reviewed and merged manually. `.github/dependabot.yml` (configuration) stays.
 
-Rule: run all pipeline steps locally before every PR. For this repo that means `swift build` and `swift test` (the same commands as `ci.yml`); for changes to `release.yml`, also validate the YAML syntax without triggering a real release.
+Rule: run all pipeline steps locally before every PR. For this repo that means `swift build` and `swift test` (the same commands as `ci.yml`; add `swift build --arch x86_64` for the Intel slice); for changes to `release.yml`, also validate the YAML syntax without triggering a real release.
