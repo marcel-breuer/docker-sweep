@@ -16,8 +16,8 @@ Kept workflows:
 - `ci.yml` (CI): on pull requests, runs `swift build`, `swift test` and `swift build --arch x86_64` on macOS 15, plus `swift build` and `swift test` on macOS 15 Intel.
 - `release.yml` (Release): packaging, GitHub release with zip and SHA-256, tag creation and optional Homebrew tap cask update.
 
-Removed workflows:
+Dependabot auto-merge:
 
-- `dependabot-auto-merge.yml`: removed to cut pipeline runs. Dependabot PRs are now reviewed and merged manually. `.github/dependabot.yml` (configuration) stays.
+- `dependabot-auto-merge.yml`: merges Dependabot pull requests after their checks pass. `.github/dependabot.yml` (configuration) controls update proposals.
 
 Rule: run all pipeline steps locally before every PR. For this repo that means `swift build` and `swift test` (the same commands as `ci.yml`; add `swift build --arch x86_64` for the Intel slice); for changes to `release.yml`, also validate the YAML syntax without triggering a real release.
