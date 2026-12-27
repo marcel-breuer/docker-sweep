@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-Please do not open a public issue for a security vulnerability. Contact the maintainer through the private security contact available on the GitHub repository.
+Please do not open a public issue for a security vulnerability. Use [private vulnerability reporting](https://github.com/marcel-breuer/docker-sweep/security/advisories/new) instead.
 
 Include the affected version, macOS version, Docker version, reproduction steps, and the smallest possible proof of impact. Do not include credentials, private Docker logs, container environment variables, or volume contents.
 

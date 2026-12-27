@@ -11,7 +11,7 @@ Thanks for helping improve DockerSweep. The project is intentionally local-first
 
 ## Validation
 
-Run the following on an Apple-Silicon Mac with Xcode installed:
+Run the following on a Mac with Xcode installed:
 
 ```sh
 swift build
@@ -34,6 +34,6 @@ Use a focused branch and a Conventional Commit message. Describe the user impact
 
 ## Releases
 
-Every push to `main` that changes the shipped app or packaging creates the next patch release automatically from the latest semantic version tag. Documentation-only and test-only changes do not publish a release. Use the **Release** workflow's manual dispatch when a minor or major version should be released, entering the full version without the `v` prefix. Pushing a semantic version tag directly remains supported.
+Merging to `main` does not publish a release. A maintainer starts one by running the **Release** workflow with the full version without the `v` prefix, or by pushing a `v*.*.*` tag. The workflow then updates [`Casks/dockersweep.rb`](Casks/dockersweep.rb) and copies it to the Homebrew tap.
 
 Published releases require the repository secrets `MACOS_CERTIFICATE_BASE64`, `MACOS_CERTIFICATE_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD`, and `APPLE_TEAM_ID`. `MACOS_CERTIFICATE_BASE64` is the base64-encoded Developer ID Application `.p12` certificate. The release workflow imports it into a temporary keychain, signs the universal app, notarizes it with Apple's notary service, staples the ticket, and fails before publishing when credentials are missing or notarization fails. Never commit signing material or credentials.
