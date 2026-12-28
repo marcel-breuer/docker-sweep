@@ -8,6 +8,15 @@ A native macOS menu bar app that shows how much disk space Docker uses and helps
 
 Automatic cleanup is off by default, and volumes are never included unless you enable them. DockerSweep does not stop running containers or run `docker compose down`, and it sends no telemetry.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
+    <img src="docs/images/dashboard-light.png" width="440" alt="DockerSweep window showing 22.84 GB of Docker storage in use, 11.01 GB reclaimable, free Mac disk space, and buttons to scan or clean up">
+  </picture>
+</p>
+
+The screenshots show sample data.
+
 ## Features
 
 - Docker storage, reclaimable space, and free Mac disk space in the menu bar
@@ -17,6 +26,13 @@ Automatic cleanup is off by default, and volumes are never included unless you e
 - Optional automatic cleanup with a storage threshold, cooldown, and minimum resource age
 - Optional notifications when disk space runs low
 - Local cleanup history and rotated logs
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/cleanup-preview-dark.png">
+    <img src="docs/images/cleanup-preview-light.png" width="420" alt="Cleanup preview listing unused images, containers, and networks with size and age. A two-day-old container and a protected volume cannot be selected">
+  </picture>
+</p>
 
 ## Installation
 
